@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugas Pemweb Modul 8</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #0f0f2f;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+      text-align: center;
+      letter-spacing: 1px;
+      color: #ffffff;
+    }
+
+    .menu-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .menu-card {
+      background-color: #1a1a3d;
+      width: 280px;
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+    }
+
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px rgba(255,255,255,0.1);
+    }
+
+    .menu-card h2 {
+      color: #ffd166;
+      margin-bottom: 10px;
+    }
+
+    .menu-card p {
+      font-size: 0.9rem;
+      color: #dcdcdc;
+      margin-bottom: 20px;
+    }
+
+    .menu-card a {
+      display: inline-block;
+      background-color: #4e54c8;
+      color: white;
+      text-decoration: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .menu-card a:hover {
+      background-color: #6b70ff;
+    }
+
+    footer {
+      position: absolute;
+      bottom: 20px;
+      font-size: 0.8rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <h1>🧑‍💻 Tugas Pemweb Modul 8</h1>
+
+  <div class="menu-container">
+    <div class="menu-card">
+      <h2>📝 To-Do List Interaktif</h2>
+      <p>Tambahkan, tandai, dan kelola daftar tugas harianmu dengan mudah.</p>
+      <a href="to_do-list.html">Buka Aplikasi</a>
+    </div>
+
+    <div class="menu-card">
+      <h2>🧠 Kuis Pengetahuan Umum</h2>
+      <p>Uji seberapa luas wawasanmu dengan menjawab kuis interaktif.</p>
+      <a href="kuis_pengetahuan_umum.html">Mulai Kuis</a>
+    </div>
+
+    <div class="menu-card">
+      <h2>💱 Konverter Mata Uang</h2>
+      <p>Konversikan nilai antar mata uang dengan cepat dan akurat.</p>
+      <a href="konverter_mata_uang_sederhana.html">Coba Sekarang</a>
+    </div>
+  </div>
+
+  <footer>© 2025 | Pemrograman Web - Modul 8</footer>
+</body>
+</html>

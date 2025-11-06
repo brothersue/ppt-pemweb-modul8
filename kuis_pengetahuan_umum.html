@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Pengetahuan Umum</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #0f0f2f;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .quiz-container {
+      background-color: #1a1a3d;
+      border-radius: 15px;
+      padding: 25px;
+      width: 400px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    .question {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    button {
+      background-color: #4e54c8;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #6b70ff;
+    }
+
+    .next-btn {
+      margin-top: 20px;
+    }
+
+    .result {
+      font-size: 20px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="quiz-container">
+    <h2>🧠 Kuis Pengetahuan Umum</h2>
+    <div id="quiz">
+      <div id="question" class="question"></div>
+      <div id="options" class="options"></div>
+      <button id="nextBtn" class="next-btn hidden">Pertanyaan Berikutnya ➜</button>
+    </div>
+    <div id="result" class="result hidden"></div>
+  </div>
+
+  <script>
+    // Soal kuis disimpan dalam array object
+    const quizData = [
+      {
+        question: "Ibukota negara Indonesia adalah?",
+        options: ["Bandung", "Jakarta", "Surabaya", "Medan"],
+        correct: 1
+      },
+      {
+        question: "Planet terdekat dari matahari adalah?",
+        options: ["Venus", "Merkurius", "Mars", "Bumi"],
+        correct: 1
+      },
+      {
+        question: "Gunung tertinggi di dunia adalah?",
+        options: ["Kilimanjaro", "Fuji", "Everest", "Alpen"],
+        correct: 2
+      },
+      {
+        question: "Lambang kimia untuk air adalah?",
+        options: ["CO2", "H2O", "O2", "NaCl"],
+        correct: 1
+      },
+      {
+        question: "Jumlah provinsi di Indonesia saat ini adalah?",
+        options: ["33", "34", "37", "38"],
+        correct: 3
+      }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionEl = document.getElementById("question");
+    const optionsEl = document.getElementById("options");
+    const nextBtn = document.getElementById("nextBtn");
+    const resultEl = document.getElementById("result");
+
+    // Menampilkan pertanyaan
+    function loadQuestion() {
+      const q = quizData[currentQuestion];
+      questionEl.textContent = q.question;
+      optionsEl.innerHTML = "";
+      q.options.forEach((opt, index) => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.addEventListener("click", () => selectAnswer(index));
+        optionsEl.appendChild(btn);
+      });
+    }
+
+    // Ketika pengguna memilih jawaban
+    function selectAnswer(selectedIndex) {
+      const correctIndex = quizData[currentQuestion].correct;
+      const buttons = optionsEl.querySelectorAll("button");
+
+      // Nonaktifkan semua tombol
+      buttons.forEach((btn, i) => {
+        btn.disabled = true;
+        if (i === correctIndex) btn.style.backgroundColor = "green";
+        else if (i === selectedIndex && i !== correctIndex)
+          btn.style.backgroundColor = "crimson";
+      });
+
+      if (selectedIndex === correctIndex) score++;
+
+      nextBtn.classList.remove("hidden");
+    }
+
+    // Tombol "Pertanyaan Berikutnya"
+    nextBtn.addEventListener("click", () => {
+      currentQuestion++;
+      if (currentQuestion < quizData.length) {
+        loadQuestion();
+        nextBtn.classList.add("hidden");
+      } else {
+        showResult();
+      }
+    });
+
+    // Menampilkan hasil akhir
+    function showResult() {
+      document.getElementById("quiz").classList.add("hidden");
+      resultEl.classList.remove("hidden");
+      resultEl.textContent = `Kuis selesai! Skor kamu: ${score} dari ${quizData.length}`;
+    }
+
+    // Mulai kuis pertama kali
+    loadQuestion();
+  </script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List Interaktif</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #0f0f2f;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 350px;
+      background: #1a1a3d;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    input[type="text"] {
+      width: 75%;
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    button {
+      padding: 8px 10px;
+      border: none;
+      background-color: #4e54c8;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #7075ff;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 20px;
+    }
+
+    li {
+      background-color: #252559;
+      margin-bottom: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    li.completed {
+      text-decoration: line-through;
+      opacity: 0.6;
+    }
+
+    .delete-btn {
+      background: crimson;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+
+    .delete-btn:hover {
+      background: #ff4b4b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📝 To-Do List Interaktif</h2>
+    <input type="text" id="taskInput" placeholder="Tambahkan tugas..." />
+    <button id="addBtn">Tambah</button>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    const input = document.getElementById("taskInput");
+    const addBtn = document.getElementById("addBtn");
+    const taskList = document.getElementById("taskList");
+
+    // Muat data dari Local Storage saat halaman dibuka
+    document.addEventListener("DOMContentLoaded", loadTasks);
+
+    // Tambahkan tugas
+    addBtn.addEventListener("click", () => {
+      const taskText = input.value.trim();
+      if (taskText !== "") {
+        addTask(taskText);
+        saveTask(taskText);
+        input.value = "";
+      }
+    });
+
+    // Fungsi untuk menambah elemen list
+    function addTask(taskText, completed = false) {
+      const li = document.createElement("li");
+      li.textContent = taskText;
+
+      if (completed) li.classList.add("completed");
+
+      // Klik = tandai selesai
+      li.addEventListener("click", () => {
+        li.classList.toggle("completed");
+        updateLocalStorage();
+      });
+
+      // Tombol hapus
+      const delBtn = document.createElement("button");
+      delBtn.textContent = "Hapus";
+      delBtn.classList.add("delete-btn");
+      delBtn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        li.remove();
+        updateLocalStorage();
+      });
+
+      li.appendChild(delBtn);
+      taskList.appendChild(li);
+    }
+
+    // Simpan tugas ke Local Storage
+    function saveTask(taskText) {
+      const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      tasks.push({ text: taskText, completed: false });
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    // Perbarui Local Storage setelah perubahan
+    function updateLocalStorage() {
+      const tasks = [];
+      document.querySelectorAll("#taskList li").forEach((li) => {
+        tasks.push({
+          text: li.childNodes[0].textContent,
+          completed: li.classList.contains("completed"),
+        });
+      });
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+
+    // Muat tugas dari Local Storage
+    function loadTasks() {
+      const tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+      tasks.forEach((t) => addTask(t.text, t.completed));
+    }
+  </script>
+</body>
+</html>
